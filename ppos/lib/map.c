@@ -1,8 +1,8 @@
 // Implementação do TAD Mapa de objetos
 
 #include <stdio.h>
-#include <stdlib.h>
 
+#include "kernel/memory.h"
 #include "map.h"
 
 struct map_t {
@@ -14,7 +14,7 @@ struct map_t {
 struct map_t *map_create(int size){
     if (size < 1) return NULL;
     struct map_t *map;
-    if (!(map = malloc(sizeof(struct map_t))) || !(map->items = malloc(sizeof(void *)*size))) return NULL;
+    if (!(map = mem_alloc(sizeof(struct map_t))) || !(map->items = mem_alloc(sizeof(void *)*size))) return NULL;
 
 
     for (int i = 0; i < size; i++){
@@ -30,9 +30,9 @@ struct map_t *map_create(int size){
 int map_destroy(struct map_t *map){
     if(!map) return ERROR;
 
-    if(map->items) free(map->items);
+    if(map->items) mem_free(map->items);
 
-    free(map);
+    mem_free(map);
     return NOERROR;
 }
 

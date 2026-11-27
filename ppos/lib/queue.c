@@ -2,8 +2,8 @@
 
 #include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>
 
+#include "kernel/memory.h"
 #include "queue.h"
 
 struct node_t {
@@ -21,7 +21,7 @@ struct queue_t{
 struct queue_t *queue_create(){
     struct queue_t *queue;
 
-    if (!(queue = malloc(sizeof(struct queue_t)))) return NULL;
+    if (!(queue = mem_alloc(sizeof(struct queue_t)))) return NULL;
 
     queue->it = queue->tail = queue->head = NULL;
     queue->size = 0;
@@ -32,14 +32,14 @@ struct queue_t *queue_create(){
 int queue_destroy(struct queue_t *queue){
     if (!queue) return ERROR;
 
-    free(queue);
+    mem_free(queue);
     return NOERROR;
 }
 
 int queue_add(struct queue_t *queue, void *item){
     if (!queue || !item) return ERROR;
 
-    struct node_t *new = malloc(sizeof(struct node_t));
+    struct node_t *new = mem_alloc(sizeof(struct node_t));
     if(!new) return ERROR;
 
     new->item = item;
@@ -95,7 +95,7 @@ int queue_del(struct queue_t *queue, void *item){
     }
 
 
-    free(curr);
+    mem_free(curr);
     curr = NULL;
     queue->size--;
 
